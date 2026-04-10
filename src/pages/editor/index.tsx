@@ -26,6 +26,18 @@ export const EditorPage = () => {
             <div className={styles.index}>
               {appStore.print ? (
                 <store.template.view></store.template.view>
+              ) : store.previewMode ? (
+                <div className={styles.previewMode}>
+                  <div className={styles.previewHeader}>
+                    <button 
+                      className={styles.backButton}
+                      onClick={store.togglePreviewMode}
+                    >
+                      返回编辑
+                    </button>
+                  </div>
+                  <Main />
+                </div>
               ) : (
                 <div className={clsx(styles.main)}>
                   <Header />

@@ -14,6 +14,10 @@ export class Store {
   template: BaseTemplate
 
   grayPreview = false
+  paperSize = 'a4' // 默认 A4 纸张
+  zoom = 100 // 默认缩放比例
+  previewMode = false // 默认非预览模式
+  showGrid = false // 默认不显示网格
 
   constructor(key: string) {
     this.template = templates.find((tmp) => tmp.key === key)!
@@ -29,6 +33,26 @@ export class Store {
     makeAutoObservable(this, {
       template: false,
     })
+  }
+
+  // 切换纸张大小
+  setPaperSize = (size: string) => {
+    this.paperSize = size
+  }
+
+  // 设置缩放比例
+  setZoom = (zoom: number) => {
+    this.zoom = zoom
+  }
+
+  // 切换预览模式
+  togglePreviewMode = () => {
+    this.previewMode = !this.previewMode
+  }
+
+  // 切换网格显示
+  toggleGrid = () => {
+    this.showGrid = !this.showGrid
   }
 
   currentForm: 'data' | 'config' | 'template' = 'data'

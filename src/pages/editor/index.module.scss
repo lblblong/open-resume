@@ -8,9 +8,38 @@
   // --content-height: calc(var(--a4h) * var(--scale) + 1px);
   --content-width: 830px;
   --content-height: 1174px;
+  
   .main {
     padding-top: var(--header-height);
     padding-left: var(--form-width);
     background-color: #f1f1f1;
+  }
+  
+  .previewMode {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #f5f5f5;
+    
+    .previewHeader {
+      padding: 16px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      
+      .backButton {
+        padding: 6px 16px;
+        background: #1890ff;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        
+        &:hover {
+          background: #40a9ff;
+        }
+      }
+    }
   }
 }
